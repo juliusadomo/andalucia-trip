@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julijaus Šeimos Atostogos Andalūzijoje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        nav button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        nav button:hover {
+            background: #e9ecef;
+            color: #667eea;
+        }
+        
+        nav button.active {
+            background: white;
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .day-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.2s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .day-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .day-card p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .activities {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .activities h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .activity-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95em;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .meal-section {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .meal-section h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .meal-item {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .tips {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .tips h4 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        
+        .tips p {
+            color: #155724;
+            font-size: 0.95em;
+        }
+        
+        .alternatives {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .alternatives h4 {
+            color: #004085;
+            margin-bottom: 8px;
+        }
+        
+        .alternatives p {
+            color: #004085;
+            font-size: 0.95em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .info-box h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            color: #0d47a1;
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            nav button {
+                border-bottom: none;
+                border-right: 3px solid transparent;
+            }
+            
+            nav button.active {
+                border-right-color: #667eea;
+                border-bottom: none;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌴 Julijaus Šeimos Atostogos Andalūzijoje</h1>
+            <p>Kovo 15–26, 2026 | Marbella → Sevilija → La Herradura</p>
+        </header>
+        
+        <nav>
+            <button class="nav-btn active" onclick="showSection('overview')">Apžvalga</button>
+            <button class="nav-btn" onclick="showSection('marbella')">Marbella</button>
+            <button class="nav-btn" onclick="showSection('seville')">Sevilija</button>
+            <button class="nav-btn" onclick="showSection('herradura')">La Herradura</button>
+            <button class="nav-btn" onclick="showSection('tips')">Patarimai</button>
+            <button class="nav-btn" onclick="showSection('restaurants')">Restoranai</button>
+        </nav>
+        
+        <div class="content">
+            <!-- APŽVALGA -->
+            <div id="overview" class="section active">
+                <h2>Kelionės Apžvalga</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Dienų Kelionės</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>3</h3>
+                        <p>Miestai</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>~600</h3>
+                        <p>km Kelionės</p>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📋 Kelionės Struktūra</h3>
+                    <p><strong>Marbella (5 dienos):</strong> Paplūdimiai, Tarifa, Gibraltaras, atsipalaidavimas</p>
+                    <p><strong>Sevilija (3 dienos):</strong> Alcázar, Katedra, upės kruizas, bike tūras</p>
+                    <p><strong>La Herradura (3 dienos):</strong> Nerja Caves, paplūdimiai, poilsis</p>
+                </div>
+                
+                <h3>🎯 Svarbios Pastabos</h3>
+                <div class="tips">
+                    <h4>Nėščiai Žmonai</h4>
+                    <p>✓ Pasirinkite automobilį su geromis sėdynėmis ir klimato kontrole</p>
+                    <p>✓ Sustokite kas 1–1,5 val kelionės metu</p>
+                    <p>✓ Visuomet turėkite vandens ir šešėlio</p>
+                    <p>✓ Planuokite atsipalaidavimo dienas po intensyvių dienų</p>
+                </div>
+                
+                <div class="tips">
+                    <h4>6 Metų Vaikui</h4>
+                    <p>✓ Turėkite snackų automobilyje (vaisiai, šokoladas)</p>
+                    <p>✓ Žaidimai arba knygos kelionės metu</p>
+                    <p>✓ Vaikas mėgs ledus, paplūdimius ir žaidimus</p>
+                    <p>✓ Planuokite šeimos veiklas, kurios sudomina visus</p>
+                </div>
+            </div>
+            
+            <!-- MARBELLA -->
+            <div id="marbella" class="section">
+                <h2>🏖️ Marbella Etapas (Kovo 15–20)</h2>
+                
+                <div class="day-card">
+                    <h3>Kovo 15 (Pirmadienis) – Nusileidimas ir Atvykimas</h3>
+                    <p>Nusileidimas Malagoje, nuomos automobilį, kelionė į Marbelę (~1 val).</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Sustokite Fuengirola arba Benalmádena (atsipalaidavimui)</div>
+                        <div class="activity-item">• Apsigyvendinkite Marbelloje prie jūros</div>
+                        <div class="activity-item">• Ramūs pietūs ir ankstus miegas</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Lokalus kavinukas (Spanish tortilla, fresh juice)</div>
+                        <div class="meal-item">Vakarienė: Ramūs pietūs prie jūros</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 16 (Antradienis) – Marbella ir Paplūdimiai</h3>
+                    <p>Miesto pažinimas, paplūdimiai, atsipalaidavimas.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Puerto Banús – marinos, apsipirkimas, jachtų stebėjimas</div>
+                        <div class="activity-item">• El Cable arba Fontanilla paplūdimiai (rami vanduo, žaidimų aikštės)</div>
+                        <div class="activity-item">• Paplūdimio baras su vaikų meniu</div>
+                        <div class="activity-item">• Pasivaikščiojimas po Marbelę</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Lokalus kavinukas prie paplūdimio</div>
+                        <div class="meal-item">Pietūs: Paplūdimio baras (fish and chips, salads)</div>
+                        <div class="meal-item">Vakarienė: Tapas baras (El Pimpi)</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 17 (Trečiadienis) – Tarifa ir Vakarinė Pakrantė</h3>
+                    <p>Kelionė į Tarifą (~1,5 val), sena miesto dalis, paplūdimiai, vaizdai į Gibraltarą.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Sustokite Estepona (sena miesto dalis, paplūdimiai)</div>
+                        <div class="activity-item">• Tarifa – Guzmán el Bueno pilis, vaizdai į Gibraltarą</div>
+                        <div class="activity-item">• Sena miesto dalis – pėsčiomis po vingiuotus šaligatvius</div>
+                        <div class="activity-item">• Paplūdimiai – žaidimas, bėgimas</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Kavinukas Estepona</div>
+                        <div class="meal-item">Pietūs: Lokalūs tapas barų (Casa Morales, El Pulguilla)</div>
+                        <div class="meal-item">Vakarienė: Grįžimas į Marbelę</div>
+                    </div>
+                    <div class="alternatives">
+                        <h4>💡 Alternatyva</h4>
+                        <p>Jei nėščia žmona jaučiasi pavargusi, likusią dieną atsipalaiduokite Marbelloje ir aplankykite Tarifą kitą dieną.</p>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 18 (Ketvirtadienis) – Gibraltaras</h3>
+                    <p>Diena Gibraltare su boat tūru per sąsmaugą ir delfinu stebėjimu.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Kelionė į Gibraltarą (~1,5 val)</div>
+                        <div class="activity-item">• Main Street – apsipirkimas, britų parduotuvės</div>
+                        <div class="activity-item">• Casemates Square – restoranai, kavinukai</div>
+                        <div class="activity-item">• 🚢 Boat Tour per Gibraltaro Sąsmaugą (1,5 val) – MUST-DO!</div>
+                        <div class="activity-item">• St Michael's Cave, Europa Point, Moorish Castle</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Kavinukas Gibraltare</div>
+                        <div class="meal-item">Pietūs: Britų fish and chips arba lokalūs restoranai</div>
+                        <div class="meal-item">Vakarienė: Grįžimas į Marbelę</div>
+                    </div>
+                    <div class="tips">
+                        <h4>⚠️ Svarbu</h4>
+                        <p>Reikalingas pasas arba ID. Pasiruoškite eilėms prie sienos. Boat tūras yra nuostabūs – vaikas bus žavėtas delfinu stebėjimu!</p>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 19 (Penktadienis) – Atsipalaidavimo Diena</h3>
+                    <p>Poilsis po dviejų intensyvių dienų.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Paplūdimis (El Cable arba Fontanilla)</div>
+                        <div class="activity-item">• Baseinų kompleksas viešbutyje</div>
+                        <div class="activity-item">• Ledai (Heladería Artesanal)</div>
+                        <div class="activity-item">• Pasivaikščiojimas po Marbelę</div>
+                        <div class="activity-item">• Šeimos vakarienė paplūdimio restorane</div>
+                    </div>
+                    <div class="alternatives">
+                        <h4>💡 Alternatyva</h4>
+                        <p>Jei norite veiklos, galite apsilankyti Aventura Amazonia (zip lines) arba Sierra de las Nieves (lengvi pėsčiomis keliai).</p>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 20 (Šeštadienis) – Kelionė į Sevilią</h3>
+                    <p>Kelionė iš Marbello į Sevilią (~250 km, ~3 val).</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Kelionė per Antequera arba Ronda</div>
+                        <div class="activity-item">• Sustokite pietums (Antequera arba Ronda)</div>
+                        <div class="activity-item">• Apsigyvendinkite Sevilijoje vakare</div>
+                    </div>
+                    <div class="alternatives">
+                        <h4>💡 Alternatyva</h4>
+                        <p>Jei norite sustoti Rondoje, atminkite, kad tai kalnuota vieta su laiptais. Gali būti sunkus su nėščia žmona. Rekomenduojame tiesiai į Sevilią.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEVILIJA -->
+            <div id="seville" class="section">
+                <h2>🏛️ Sevilija Etapas (Kovo 20–23)</h2>
+                
+                <div class="info-box">
+                    <h3>📍 Apgyvendinimas</h3>
+                    <p>Apsigyvendinkite centro mieste, geriausia – <strong>Santa Cruz</strong> rajone (sena žydų sritis). Tai kompaktiškas ir šeimoms draugiškas rajonas.</p>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 20 (Šeštadienis) – Atvykimas ir Miesto Pažinimas</h3>
+                    <p>Atvykimas, apsigyvendinimas, pasivaikščiojimas po miestą.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Apsigyvendinkite centro mieste (Santa Cruz rajonas)</div>
+                        <div class="activity-item">• Pasivaikščiojimas po Santa Cruz (sena žydų sritis)</div>
+                        <div class="activity-item">• Atsipalaidavimas po kelionės</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Vakarienė: Lokalūs tapas barų (Casa Morales, El Rinconcillo)</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 21 (Sekmadienis) – Real Alcázar ir Katedra</h3>
+                    <p>Pagrindinės vietų apsilankymas.</p>
+                    <div class="activities">
+                        <h4>📍 Real Alcázar (9:00–12:00)</h4>
+                        <div class="activity-item">• Karališkasis pilis su Moorish architektūra</div>
+                        <div class="activity-item">• Nuostabūs sodai – vaikas mėgs bėgti ir žaisti</div>
+                        <div class="activity-item">• Šešėliai ir suoliukai nėščiai žmonai</div>
+                        <div class="activity-item">⚠️ IŠ ANKSTO REZERVUOKITE TIKETUS – eilės gali būti ilgos</div>
+                        <div class="activity-item">Laikas: 2–3 val</div>
+                    </div>
+                    <div class="activities">
+                        <h4>📍 Katedra ir La Giralda Bokštas (14:00–16:00)</h4>
+                        <div class="activity-item">• La Giralda – 34 nuožulnūs šlaitai (ne laiptai)</div>
+                        <div class="activity-item">• Nuostabūs vaizdai iš viršaus</div>
+                        <div class="activity-item">• Katedra – viena didžiausių pasaulyje</div>
+                        <div class="activity-item">Laikas: 1,5–2 val</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Kavinukas prie Alcázaro</div>
+                        <div class="meal-item">Pietūs: Lokalus restoranas (Casa Morales, Eslava)</div>
+                        <div class="meal-item">Vakarienė: Pasivaikščiojimas po miestą, vakarienė</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 22 (Pirmadienis) – Bike Tour ir Upės Kruizas</h3>
+                    <p>Aktyvios veiklos – bike tūras ir upės kruizas.</p>
+                    <div class="activities">
+                        <h4>📍 Bike Tour (9:00–12:00)</h4>
+                        <div class="activity-item">• 3 val tūras per miestą</div>
+                        <div class="activity-item">• Gerai šeimoms, nuo 1+ metų (su specialiais dviračiais)</div>
+                        <div class="activity-item">• Maršrutas: Triana, Torre del Oro, San Telmo, katedra, Alcázar, Plaza de España</div>
+                        <div class="activity-item">• Vaikas bus žavėtas dviračio kelionės</div>
+                    </div>
+                    <div class="activities">
+                        <h4>📍 Upės Kruizas (17:00–18:00)</h4>
+                        <div class="activity-item">• 1 val kruizas per Guadalquivir upę</div>
+                        <div class="activity-item">• Eco-boat arba didesnė barka</div>
+                        <div class="activity-item">• Nuostabūs vaizdai iš vandens</div>
+                        <div class="activity-item">• Nėščiai žmonai – sėdėti ir grožėtis</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Kavinukas po tūro</div>
+                        <div class="meal-item">Pietūs: Lokalus restoranas (Eslava, Casa Morales)</div>
+                        <div class="meal-item">Vakarienė: Pasivaikščiojimas po miestą, vakarienė</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 23 (Antradienis) – Kelionė į La Herradura</h3>
+                    <p>Kelionė iš Sevilijos į La Herradura (~200 km, ~3 val) su stotelėmis.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Sustokite Rondoje (jei norite) – Puente Nuevo, Casa del Rey Moro, sena miesto dalis</div>
+                        <div class="activity-item">• Arba sustokite Nerijoje – Nerja Caves, Balcon de Europa</div>
+                        <div class="activity-item">• Apsigyvendinkite La Herradura vakare</div>
+                    </div>
+                    <div class="alternatives">
+                        <h4>💡 Alternatyva</h4>
+                        <p><strong>Ronda:</strong> Sunkus su nėščia žmona dėl kalnų ir laiptų. Jei sustojate, būkite atsargūs ir leiskite daugiau laiko.</p>
+                        <p><strong>Nerja:</strong> Mažiau sunkus nei Ronda. Nerja Caves yra nuostabios ir lengvai pasiekiamos. REKOMENDUOJAME!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LA HERRADURA -->
+            <div id="herradura" class="section">
+                <h2>🌊 La Herradura Etapas (Kovo 23–26)</h2>
+                
+                <div class="info-box">
+                    <h3>📍 Apgyvendinimas</h3>
+                    <p>La Herradura yra mažas, ramūs kaimas prie jūros. Apsigyvendinkite prie jūros, jei įmanoma. Tai puiki vieta atsipalaidavimui po intensyvaus Sevilijos etapo.</p>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 23 (Antradienis) – Atvykimas ir Paplūdimis</h3>
+                    <p>Atvykimas, apsigyvendinimas, atsipalaidavimas.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Apsigyvendinkite prie jūros</div>
+                        <div class="activity-item">• Pasivaikščiojimas po kaimą</div>
+                        <div class="activity-item">• Vakarienė prie jūros</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Vakarienė: MarDela Restaurante (4.7 žvaigždės) arba Restaurante Nuevo Arenas (4.6 žvaigždės)</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 24 (Trečiadienis) – Nerja Caves ir Balcon de Europa</h3>
+                    <p>Diena Nerijoje su Nerja Caves ir Balcon de Europa.</p>
+                    <div class="activities">
+                        <h4>📍 Nerja Caves (9:00–11:00)</h4>
+                        <div class="activity-item">• Tik 20 minučių nuo La Herradura</div>
+                        <div class="activity-item">• Nuostabios stalaktitų ir stalagmitų formacijos</div>
+                        <div class="activity-item">• Lengva prieiga – nereikia daug lipti</div>
+                        <div class="activity-item">• Vaikas bus žavėtas</div>
+                        <div class="activity-item">Laikas: 1,5–2 val</div>
+                    </div>
+                    <div class="activities">
+                        <h4>📍 Balcon de Europa (11:00–13:00)</h4>
+                        <div class="activity-item">• Gražūs vaizdai į jūrą</div>
+                        <div class="activity-item">• Pasivaikščiojimas po miestą</div>
+                        <div class="activity-item">Laikas: 1–1,5 val</div>
+                    </div>
+                    <div class="meal-section">
+                        <h4>🍽️ Maistas</h4>
+                        <div class="meal-item">Pusryčiai: Kavinukas prie Nerja</div>
+                        <div class="meal-item">Pietūs: Lokalus restoranas Nerijoje</div>
+                        <div class="meal-item">Vakarienė: Grįžimas į La Herradura, paplūdimio vakarienė</div>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 25 (Ketvirtadienis) – Atsipalaidavimo Diena</h3>
+                    <p>Poilsis ir atsipalaidavimas.</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Paplūdimis (ramūs, šeimoms draugiški)</div>
+                        <div class="activity-item">• Ledai (lokalūs kavinukai)</div>
+                        <div class="activity-item">• Pasivaikščiojimas po kaimą</div>
+                        <div class="activity-item">• Šeimos vakarienė prie jūros</div>
+                    </div>
+                    <div class="alternatives">
+                        <h4>💡 Alternatyva</h4>
+                        <p>Jei norite veiklos, galite apsilankyti <strong>Kavos ūkyje</strong> (vienintelis Europoje) arba <strong>Kayak ir Snorkeling</strong> tūre (Maro Cerro Gordo skardžiai).</p>
+                    </div>
+                </div>
+                
+                <div class="day-card">
+                    <h3>Kovo 26 (Penktadienis) – Grįžimas į Malagą</h3>
+                    <p>Kelionė iš La Herradura į Malagos orą (~100 km, ~1,5 val).</p>
+                    <div class="activities">
+                        <h4>📍 Veiklos</h4>
+                        <div class="activity-item">• Kelionė per Nerijią į Málaga</div>
+                        <div class="activity-item">• Sustokite Málaga mieste (jei norite)</div>
+                        <div class="activity-item">• Grįžkite į orą su laiku prieš skrydį</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PATARIMAI -->
+            <div id="tips" class="section">
+                <h2>💡 Bendri Patarimai</h2>
+                
+                <h3>👩‍🤰 Nėščiai Žmonai</h3>
+                <div class="tips">
+                    <p>✓ <strong>Komfortas:</strong> Pasirinkite automobilį su geromis sėdynėmis ir klimato kontrole</p>
+                    <p>✓ <strong>Pertraukos:</strong> Sustokite kas 1–1,5 val kelionės metu</p>
+                    <p>✓ <strong>Vanduo:</strong> Visuomet turėkite vandens</p>
+                    <p>✓ <strong>Šešėlis:</strong> Visuomet ieškokite šešėlio, ypač vidurdienį</p>
+                    <p>✓ <strong>Poilsis:</strong> Planuokite atsipalaidavimo dienas, ypač po intensyvių dienų</p>
+                    <p>✓ <strong>Patogūs batai:</strong> Koplyčioti šaligatviai reikalinga patogūs batai</p>
+                    <p>✓ <strong>Lankstus planas:</strong> Jei reikia pailsėti, būkite lanksčiūs su planu</p>
+                </div>
+                
+                <h3>👦 6 Metų Vaikui</h3>
+                <div class="tips">
+                    <p>✓ <strong>Snackų:</strong> Turėkite snackų automobilyje (vaisiai, šokoladas, sūris)</p>
+                    <p>✓ <strong>Žaidimai:</strong> Turėkite žaidimus arba knygeles kelionės metu</p>
+                    <p>✓ <strong>Ledai:</strong> Vaikas mėls ledus – tai geras atsipalaidavimo būdas</p>
+                    <p>✓ <strong>Paplūdimiai:</strong> Vaikas mėls žaisti smėlyje ir vandenyje</p>
+                    <p>✓ <strong>Šeimos Laikas:</strong> Planuokite šeimos veiklas, kurios sudomina visus</p>
+                    <p>✓ <strong>Saulės Kremas:</strong> Visuomet naudokite saulės kremą</p>
+                </div>
+                
+                <h3>🎯 Bendri Patarimai</h3>
+                <div class="tips">
+                    <p>✓ <strong>Iš Anksto Rezervacijos:</strong> Populiarūs objektai (Alcázar, Katedra, Nerja Caves) reikalinga iš anksto rezervacija</p>
+                    <p>✓ <strong>Patogiūs Batai:</strong> Koplyčioti šaligatviai reikalinga patogūs batai</p>
+                    <p>✓ <strong>Lankstus Planas:</strong> Jei reikia pailsėti, būkite lanksčiūs su planu</p>
+                    <p>✓ <strong>Lokalūs Restoranai:</strong> Tapas barų kultūra yra nuostabi – mėginkite lokalius patiekalus</p>
+                    <p>✓ <strong>Vietinės Kalbos:</strong> Išmokite kelis žodžius ispaniškai – tai padės bendravimui</p>
+                    <p>✓ <strong>Pasai:</strong> Reikalingas pasas arba ID (ypač Gibraltarui)</p>
+                    <p>✓ <strong>Draudimas:</strong> Turėkite kelionės draudimą</p>
+                    <p>✓ <strong>Banko Kortelės:</strong> Turėkite banko korteles (Euro valiuta)</p>
+                </div>
+                
+                <h3>📋 Pakavimo Sąrašas</h3>
+                <table>
+                    <tr>
+                        <th>Kategorija</th>
+                        <th>Daiktai</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Nėščiai Žmonai</strong></td>
+                        <td>Patogūs drabužiai, šešėlio priemonės, vandens buteliai, patogūs batai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vaikui</strong></td>
+                        <td>Snackų, žaidimų, patogūs batai, saulės kremas, paplūdimio žaislai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abiem</strong></td>
+                        <td>Pasai/ID, draudimas, nuomos sutartis, banko kortelės, šaltai/šiltai drabužiai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Automobilyje</strong></td>
+                        <td>Vandens buteliai, snackų, žaidimų, žemėlapiai, telefono įkroviklis</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- RESTORANAI -->
+            <div id="restaurants" class="section">
+                <h2>🍽️ Restoranų Rekomendacijos</h2>
+                
+                <table>
+                    <tr>
+                        <th>Vieta</th>
+                        <th>Restoranas</th>
+                        <th>Reitingas</th>
+                        <th>Specialybė</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Marbella</strong></td>
+                        <td>El Pimpi</td>
+                        <td>⭐ 4.5</td>
+                        <td>Tapas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marbella</strong></td>
+                        <td>The Beach House</td>
+                        <td>⭐ 4.6</td>
+                        <td>Jūros gėrybės</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tarifa</strong></td>
+                        <td>Casa Morales</td>
+                        <td>⭐ 4.6</td>
+                        <td>Jūros gėrybės</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tarifa</strong></td>
+                        <td>El Pulguilla</td>
+                        <td>⭐ 4.4</td>
+                        <td>Tapas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gibraltaras</strong></td>
+                        <td>The Clipper</td>
+                        <td>⭐ 4.4</td>
+                        <td>Fish and Chips</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sevilija</strong></td>
+                        <td>Casa Morales</td>
+                        <td>⭐ 4.7</td>
+                        <td>Tapas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sevilija</strong></td>
+                        <td>Eslava</td>
+                        <td>⭐ 4.6</td>
+                        <td>Modernus Ispanų</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sevilija</strong></td>
+                        <td>El Rinconcillo</td>
+                        <td>⭐ 4.5</td>
+                        <td>Tapas (seniausias baras, 1670)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ronda</strong></td>
+                        <td>El Lechuguita</td>
+                        <td>⭐ 4.5</td>
+                        <td>Tapas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ronda</strong></td>
+                        <td>Heladería E'Gelato</td>
+                        <td>⭐ 4.6</td>
+                        <td>Ledai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nerja</strong></td>
+                        <td>Ayo's</td>
+                        <td>⭐ 4.4</td>
+                        <td>Jūros gėrybės</td>
+                    </tr>
+                    <tr>
+                        <td><strong>La Herradura</strong></td>
+                        <td>MarDela Restaurante</td>
+                        <td>⭐ 4.7</td>
+                        <td>Jūros gėrybės</td>
+                    </tr>
+                    <tr>
+                        <td><strong>La Herradura</strong></td>
+                        <td>Restaurante Nuevo Arenas</td>
+                        <td>⭐ 4.6</td>
+                        <td>Jūros gėrybės</td>
+                    </tr>
+                    <tr>
+                        <td><strong>La Herradura</strong></td>
+                        <td>Rare Grill</td>
+                        <td>⭐ 9.4</td>
+                        <td>Grilio patiekalai</td>
+                    </tr>
+                </table>
+                
+                <h3>💡 Restoranų Patarimai</h3>
+                <div class="tips">
+                    <p>✓ <strong>Tapas Kultūra:</strong> Tapas barų kultūra yra nuostabi – mėginkite kelis mažus patiekalus</p>
+                    <p>✓ <strong>Jūros Gėrybės:</strong> Pakrantės miestai turi nuostabias jūros gėrybes</p>
+                    <p>✓ <strong>Vaikų Meniu:</strong> Dauguma restoranų turi vaikų meniu</p>
+                    <p>✓ <strong>Pusryčiai:</strong> Pusryčiai yra lengvi (tortilla, sūris, vaisiai)</p>
+                    <p>✓ <strong>Vakarienė:</strong> Vakarienė pradedama apie 20:00–21:00</p>
+                    <p>✓ <strong>Iš Anksto Rezervacija:</strong> Populiarūs restoranai reikalinga iš anksto rezervacija</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🌴 Julijaus Šeimos Atostogų Planas Andalūzijoje | Kovo 15–26, 2026</p>
+            <p>Sukurta Manus AI | Sėkmingų atostogų!</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
